@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referência Capital – Invista em Imóveis do Exterior</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css">
+<style>
+:root{
+  --green:#0B2E1A;
+  --green2:#163D25;
+  --green3:#1F5435;
+  --gold:#D4A843;
+  --gold2:#F0C95A;
+  --light:#F5F9F6;
+  --white:#FFFFFF;
+  --muted:#6B7F72;
+  --border:#E0EBE4;
+  --text:#0D1F14;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--light);color:var(--text);-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;}
+
+/* STICKY NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--green);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+.logo{font-size:16px;font-weight:800;color:var(--white);letter-spacing:-0.3px;}
+.logo span{color:var(--gold);}
+.nav-btn{background:var(--gold);color:var(--green);padding:9px 20px;border-radius:100px;font-size:13px;font-weight:700;}
+
+/* HERO - mobile first, full screen card feel */
+.hero{background:var(--green);padding:48px 20px 56px;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:-40px;left:-40px;right:-40px;height:80px;background:var(--light);border-radius:50% 50% 0 0/100%;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(212,168,67,0.15);border:1px solid rgba(212,168,67,0.3);color:var(--gold);padding:6px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;}
+.hero h1{font-size:clamp(28px,7vw,48px);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:28px;max-width:600px;}
+.hero h1 mark{background:none;color:var(--gold);}
+.perks-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:36px;max-width:600px;}
+.perk{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 14px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.85);display:flex;align-items:center;gap:8px;}
+.perk::before{content:'✓';color:var(--gold);font-size:14px;font-weight:800;}
+.hero-cta{display:flex;flex-direction:column;gap:12px;max-width:400px;}
+.btn-primary{background:var(--gold);color:var(--green);padding:16px 32px;border-radius:100px;font-size:15px;font-weight:800;text-align:center;box-shadow:0 6px 24px rgba(212,168,67,0.4);transition:all .3s;}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-1px);}
+.hero-trust{font-size:11px;color:rgba(255,255,255,0.4);text-align:center;}
+
+/* SECTION BASE */
+.section{padding:56px 20px;}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green3);margin-bottom:8px;}
+.title{font-size:clamp(24px,5vw,36px);font-weight:800;color:var(--green);line-height:1.2;margin-bottom:32px;}
+.title span{color:var(--green3);}
+
+/* PARCELAS */
+.parcelas-wrap{display:grid;grid-template-columns:1fr;gap:16px;max-width:520px;}
+@media(min-width:600px){.parcelas-wrap{grid-template-columns:1fr 1fr;}}
+.parc-card{background:var(--white);border-radius:20px;padding:28px;box-shadow:0 2px 16px rgba(11,46,26,0.08);}
+.parc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.parc-title{font-size:15px;font-weight:700;color:var(--green);}
+.parc-badge{background:var(--green);color:var(--gold);padding:4px 10px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:1px;}
+.parc-list{display:flex;flex-direction:column;gap:12px;}
+.parc-item{display:flex;justify-content:space-between;align-items:center;}
+.parc-cur{font-size:12px;font-weight:600;color:var(--muted);}
+.parc-val{font-size:16px;font-weight:800;color:var(--green3);}
+
+/* FORM SECTION */
+.form-section{background:var(--green);padding:56px 20px;}
+.form-card{background:var(--white);border-radius:24px;padding:32px;max-width:560px;margin:0 auto;}
+.form-card h2{font-size:22px;font-weight:800;color:var(--green);margin-bottom:8px;}
+.form-card p{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--green);margin-bottom:6px;letter-spacing:0.5px;}
+.field input,.field select{width:100%;border:2px solid var(--border);border-radius:12px;padding:13px 16px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border .2s;}
+.field input:focus,.field select:focus{border-color:var(--green3);}
+.field select{background:var(--white);appearance:none;}
+.check-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;}
+.check-row input{accent-color:var(--green3);margin-top:2px;width:16px;height:16px;flex-shrink:0;}
+.check-row span{font-size:11px;color:var(--muted);line-height:1.5;}
+.check-row a{color:var(--green3);}
+.btn-submit{width:100%;background:var(--green);color:var(--white);padding:16px;border-radius:100px;font-size:15px;font-weight:800;border:none;cursor:pointer;transition:all .3s;}
+.btn-submit:hover{background:var(--green3);}
+.form-badges{display:flex;justify-content:center;gap:16px;margin-top:16px;flex-wrap:wrap;}
+.badge{font-size:11px;color:rgba(255,255,255,0.5);display:flex;align-items:center;gap:4px;}
+.badge::before{content:'✓';color:var(--gold);}
+
+/* STEPS */
+.steps{background:var(--white);}
+.step-list{display:flex;flex-direction:column;gap:0;}
+.step-item{display:grid;grid-template-columns:48px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--border);}
+.step-item:last-child{border-bottom:none;}
+.step-circle{width:48px;height:48px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--gold);flex-shrink:0;}
+.step-content h3{font-size:16px;font-weight:700;color:var(--green);margin-bottom:6px;}
+.step-content p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* PRESS */
+.press{background:var(--green2);padding:40px 20px;text-align:center;}
+.press p{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:24px;}
+.press-list{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;}
+.press-name{font-size:16px;font-weight:800;color:rgba(255,255,255,0.2);letter-spacing:2px;text-transform:uppercase;}
+
+/* FEATURES */
+.features{background:var(--light);}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+.feat-card{background:var(--white);border-radius:16px;padding:24px 20px;box-shadow:0 2px 12px rgba(11,46,26,0.06);}
+.feat-icon{width:40px;height:40px;background:var(--green);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px;}
+.feat-num{font-size:28px;font-weight:800;color:var(--green);}
+.feat-label{font-size:12px;color:var(--muted);font-weight:600;line-height:1.4;}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--white);}
+.testi-scroll{display:flex;flex-direction:column;gap:16px;}
+.testi-card{background:var(--light);border-radius:16px;padding:24px;border-left:4px solid var(--gold);}
+.testi-stars{color:var(--gold);font-size:14px;letter-spacing:1px;margin-bottom:10px;}
+.testi-text{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:16px;font-style:italic;}
+.testi-info{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--gold);}
+.testi-name{font-size:13px;font-weight:700;color:var(--green);}
+.testi-loc{font-size:11px;color:var(--muted);}
+
+/* WHY */
+.why{background:var(--green);}
+.why h2{font-size:clamp(22px,5vw,36px);font-weight:800;color:var(--white);line-height:1.25;margin-bottom:20px;}
+.why p{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:32px;}
+.why-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:36px;}
+.why-stat{background:rgba(255,255,255,0.06);border-radius:14px;padding:20px;}
+.why-stat-num{font-size:26px;font-weight:800;color:var(--gold);}
+.why-stat-label{font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;}
+
+/* COMPARISON */
+.comparison{background:var(--white);}
+.comp-desc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:28px;}
+.comp-table{border-radius:16px;overflow:hidden;border:1px solid var(--border);}
+.comp-head{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--green);padding:14px 16px;}
+.comp-head span{font-size:11px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:1px;text-transform:uppercase;}
+.comp-head span:not(:first-child){text-align:center;color:var(--gold);}
+.comp-row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:13px 16px;border-top:1px solid var(--border);}
+.comp-row:nth-child(odd){background:var(--light);}
+.comp-label{font-size:13px;color:var(--text);}
+.comp-y{text-align:center;color:var(--green3);font-weight:800;}
+.comp-n{text-align:center;color:var(--border);font-weight:800;}
+.comp-cta{text-align:center;margin-top:32px;}
+
+/* CTA BANNER */
+.cta-banner{background:linear-gradient(135deg,var(--green) 0%,var(--green3) 100%);padding:56px 20px;text-align:center;}
+.cta-banner h2{font-size:clamp(24px,6vw,40px);font-weight:800;color:var(--white);margin-bottom:8px;}
+.cta-banner p{font-size:14px;color:rgba(255,255,255,0.6);margin-bottom:32px;}
+.btn-cta{display:inline-block;background:var(--gold);color:var(--green);padding:16px 40px;border-radius:100px;font-size:15px;font-weight:800;box-shadow:0 8px 32px rgba(212,168,67,0.4);}
+
+/* ABOUT */
+.about{background:var(--light);}
+.about-img {
+  width: 100%;
+  height: 200px;
+  background: url('GRUPO-REFERENCIA-e1768935872433 (1).webp') center/cover;
+  border-radius: 20px;
+  margin-bottom: 28px;
+}
+.about h2{font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--green);margin-bottom:16px;}
+.about p{font-size:14px;color:var(--muted);line-height:1.8;}
+
+/* FOOTER */
+footer{background:var(--green);padding:40px 20px;}
+.footer-logo{font-size:18px;font-weight:800;color:var(--white);margin-bottom:16px;}
+.footer-logo span{color:var(--gold);}
+.footer-info{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.8;margin-bottom:24px;}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px;}
+.footer-links a{font-size:12px;color:rgba(255,255,255,0.4);}
+.footer-legal{font-size:10px;color:rgba(255,255,255,0.2);line-height:1.7;padding-top:20px;border-top:1px solid rgba(255,255,255,0.06);}
+
+.iti {
+  width: 100%;
+  display: block;
+}
+
+.iti input,
+.iti input[type="tel"] {
+  width: 100% !important;
+  border: 2px solid var(--border) !important;
+  border-radius: 12px !important;
+  padding: 13px 16px 13px 90px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  color: var(--text) !important;
+  background: var(--white) !important;
+  outline: none !important;
+}
+
+.iti input:focus {
+  border-color: var(--green3) !important;
+}
+
+.iti__selected-flag {
+  background: transparent !important;
+  border-radius: 12px 0 0 12px;
+}
+
+.iti__flag-container {
+  color: #000;
+}
+
+.iti__country-list {
+  color: #000;
+  z-index: 9999;
+}
+
+.iti__country {
+  color: #000;
+}
+
+.iti__dial-code {
+  color: #555;
+}
+
+@media(min-width:768px){
+.hero{padding:80px 60px 90px;}
+.section{padding:80px 60px;}
+.form-section{padding:80px 60px;}
+.press,.cta-banner{padding:60px;}
+.about{padding:80px 60px;}
+footer{padding:60px;}
+.feat-grid{grid-template-columns:repeat(4,1fr);}
+.testi-scroll{flex-direction:row;}
+}
+</style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '1761905857999115');
+    fbq('track', 'PageView');
+  </script>
+
+  <noscript>
+    <img height="1" width="1" style="display:none"
+         src="https://www.facebook.com/tr?id=1761905857999115&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+<nav>
+  <span class="logo">Referência <span>Capital</span></span>
+  <a href="#FORM" class="nav-btn">Simule Agora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">🇧🇷 Crédito Imobiliário para o Exterior</div>
+  <h1>Invista de forma inteligente em imóveis no Brasil e aumente sua <mark>renda com aluguéis</mark></h1>
+  <div class="perks-wrap">
+    <div class="perk">Sem burocracia</div>
+    <div class="perk">Menores taxas de juros</div>
+    <div class="perk">Suporte especializado</div>
+    <div class="perk">A partir de R$ 2.000/mês</div>
+  </div>
+  <div class="hero-cta">
+    <a href="#FORM" class="btn-primary">Faça sua Simulação</a>
+    <span class="hero-trust">✓ Pré-aprovação em 24h · ✓ 100% online · ✓ Gratuito</span>
+  </div>
+</section>
+
+<!-- PARCELAS -->
+<section class="section parcelas">
+  <p class="eyebrow">Condições</p>
+  <h2 class="title">Parcelas mensais que se<br><span>adequam aos seus sonhos</span></h2>
+  <div class="parcelas-wrap">
+    <div class="parc-card">
+      <div class="parc-header"><span class="parc-title">Imóvel de R$ 500k</span><span class="parc-badge">Popular</span></div>
+      <div class="parc-list">
+        <div class="parc-item"><span class="parc-cur">Real</span><span class="parc-val">R$ 2.291/mês</span></div>
+        <div class="parc-item"><span class="parc-cur">Dólar</span><span class="parc-val">US$ 464/mês</span></div>
+        <div class="parc-item"><span class="parc-cur">Euro</span><span class="parc-val">€ 431/mês</span></div>
+        <div class="parc-item"><span class="parc-cur">Iene</span><span class="parc-val">¥ 67.842/mês</span></div>
+      </div>
+    </div>
+    <div class="parc-card">
+      <div class="parc-header"><span class="parc-title">Imóvel de R$ 1M</span><span class="parc-badge">Premium</span></div>
+      <div class="parc-list">
+        <div class="parc-item"><span class="parc-cur">Real</span><span class="parc-val">R$ 4.582/mês</span></div>
+        <div class="parc-item"><span class="parc-cur">Dólar</span><span class="parc-val">US$ 928/mês</span></div>
+        <div class="parc-item"><span class="parc-cur">Euro</span><span class="parc-val">€ 862/mês</span></div>
+        <div class="parc-item"><span class="parc-cur">Iene</span><span class="parc-val">¥ 135.684/mês</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section">
+  <form class="form-card" id="FORM">
+    <h2>Fale com um especialista</h2>
+    <p>Nossa equipe entrará em contato para entender suas necessidades e apresentar as melhores condições.</p>
+
+    <div class="field">
+      <label>Nome completo</label>
+      <input type="text" name="nome" placeholder="Seu nome" required>
+    </div>
+
+    <div class="field">
+      <label>Qual a sua capacidade de investimento mensal?</label>
+      <select name="capacidadeInvestimento" required>
+        <option value="">Selecione uma opção</option>
+        <option value="Até R$2.000">Até R$2.000</option>
+        <option value="De R$2.000 a R$3.000">De R$2.000 a R$3.000</option>
+        <option value="De R$3.000 a R$5.000">De R$3.000 a R$5.000</option>
+        <option value="Acima de R$5.000">Acima de R$5.000</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>E-mail</label>
+      <input type="email" name="email" placeholder="seu@email.com" required>
+    </div>
+
+    <div class="field">
+      <label>WhatsApp</label>
+      <input type="tel" id="telefone" name="telefone" placeholder="Digite seu WhatsApp" required>
+    </div>
+
+    <div class="check-row">
+      <input type="checkbox" name="aceite" required>
+      <span>Declaro que li e estou de acordo com as <a href="#">Políticas de Privacidade e os Termos de Uso</a></span>
+    </div>
+
+    <button type="submit" class="btn-submit">Enviar</button>
+
+    <div class="form-badges">
+      <span class="badge">100% gratuito</span>
+      <span class="badge">Sem compromisso</span>
+      <span class="badge">Dados protegidos</span>
+    </div>
+  </form>
+</section>
+
+<!-- STEPS -->
+<section class="section steps">
+  <p class="eyebrow">Como funciona</p>
+  <h2 class="title">Passo a passo para adquirir o seu Imóvel</h2>
+  <div class="step-list">
+    <div class="step-item"><div class="step-circle">1</div><div class="step-content"><h3>Reunião de Apresentação</h3><p>Nossa equipe de triagem entrará em contato para entender suas necessidades e agendar uma reunião personalizada. Atendimento exclusivo e sob medida para seus objetivos financeiros.</p></div></div>
+    <div class="step-item"><div class="step-circle">2</div><div class="step-content"><h3>Escolha do seu imóvel e documentação</h3><p>Você vai enviar a documentação para aprovação do crédito no imóvel que deseja.</p></div></div>
+    <div class="step-item"><div class="step-circle">3</div><div class="step-content"><h3>Compra do seu imóvel</h3><p>Você vai adquirir seu imóvel contratando o crédito ideal para realizar os seus sonhos.</p></div></div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press">
+  <p>O que falam sobre a Referência Capital</p>
+  <div class="press-list">
+    <span class="press-name">Metrópoles</span>
+    <span class="press-name">Exame</span>
+    <span class="press-name">Valor</span>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features">
+  <p class="eyebrow">Por que a Referência Capital</p>
+  <h2 class="title">O crédito imobiliário desenvolvido para<br><span>brasileiros que moram no exterior</span></h2>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon">📅</div><div class="feat-num">240</div><div class="feat-label">meses para pagar</div></div>
+    <div class="feat-card"><div class="feat-icon">💰</div><div class="feat-num">R$4M</div><div class="feat-label">de crédito disponível</div></div>
+    <div class="feat-card"><div class="feat-icon">⚡</div><div class="feat-num">24h</div><div class="feat-label">para pré-aprovação</div></div>
+    <div class="feat-card"><div class="feat-icon">🌐</div><div class="feat-num">100%</div><div class="feat-label">processo online</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <p class="eyebrow">Depoimentos</p>
+  <h2 class="title">O que os nossos clientes falam?</h2>
+  <div class="testi-scroll">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Processo 100% online, sem precisar voltar ao Brasil. Aprovação em menos de 24h. Superou todas as minhas expectativas."</p><div class="testi-info"><div class="testi-avatar">CM</div><div><div class="testi-name">Carlos M.</div><div class="testi-loc">Miami, EUA</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Finalmente consegui investir no Brasil morando em Portugal. A equipe da Referência foi excepcional em todo o processo."</p><div class="testi-info"><div class="testi-avatar">AP</div><div><div class="testi-name">Ana P.</div><div class="testi-loc">Lisboa, Portugal</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"As parcelas cabem no meu bolso e o imóvel já está gerando renda. É exatamente o que eu precisava para construir patrimônio."</p><div class="testi-info"><div class="testi-avatar">RS</div><div><div class="testi-name">Ricardo S.</div><div class="testi-loc">Tóquio, Japão</div></div></div></div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section why">
+  <p class="eyebrow" style="color:rgba(212,168,67,0.7);">Por que investir em imóveis?</p>
+  <h2>Investir em imóveis no Brasil vai te permitir construir a sua liberdade financeira em poucos anos</h2>
+  <p>O mercado imobiliário brasileiro é um dos que mais cresce no mundo e o Real é uma moeda super desvalorizada. Assim, você pode lucrar de duas formas simultâneas e construir um grande patrimônio com baixo investimento mensal.</p>
+  <div class="why-stats">
+    <div class="why-stat"><div class="why-stat-num">2x</div><div class="why-stat-label">Valorização cambial + aluguel</div></div>
+    <div class="why-stat"><div class="why-stat-num">20+</div><div class="why-stat-label">anos de prazo disponível</div></div>
+  </div>
+  <a href="#FORM" class="btn-primary">Simule Agora</a>
+</section>
+
+<!-- COMPARISON -->
+<section class="section comparison">
+  <p class="eyebrow">Comparativo</p>
+  <h2 class="title">Utilize o crédito como quiser</h2>
+  <p class="comp-desc">Seja para investir em imóveis, reformar ou construir, você terá o crédito inteligente e sem burocracia, especialmente construído para brasileiros que moram no exterior.</p>
+  <div class="comp-table">
+    <div class="comp-head"><span>Benefício</span><span>RFC</span><span>Outros</span></div>
+    <div class="comp-row"><span class="comp-label">Múltiplas opções de banco</span><span class="comp-y">✓</span><span class="comp-n">✕</span></div>
+    <div class="comp-row"><span class="comp-label">Flexibilidade contratual</span><span class="comp-y">✓</span><span class="comp-n">✕</span></div>
+    <div class="comp-row"><span class="comp-label">Investimentos alavancados</span><span class="comp-y">✓</span><span class="comp-n">✕</span></div>
+    <div class="comp-row"><span class="comp-label">Atendimento personalizado</span><span class="comp-y">✓</span><span class="comp-n">✕</span></div>
+    <div class="comp-row"><span class="comp-label">100% online</span><span class="comp-y">✓</span><span class="comp-n">✕</span></div>
+  </div>
+  <div class="comp-cta"><a href="#FORM" class="btn-primary" style="display:inline-block;">Simule Agora</a></div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2>Temos o empréstimo<br>que você precisa</h2>
+  <p>Pré-aprovação em 24h · Processo 100% online</p>
+  <a href="#FORM" class="btn-cta">Simule Agora</a>
+</section>
+
+<!-- ABOUT -->
+<section class="section about">
+  <div class="about-img"></div>
+  <p class="eyebrow">Sobre nós</p>
+  <h2>Somos o ecossistema que acelera seu crescimento patrimonial.</h2>
+  <p>A Referência Capital é um ecossistema financeiro focado em criar soluções personalizadas para alavancagem patrimonial. Nossa missão é alavancar o crescimento patrimonial de nossos clientes democratizando o acesso às soluções financeiras mais sofisticadas do mercado.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Referência <span>Capital</span></div>
+  <div class="footer-info">
+    QS 01, Rua 210, Torre B, TGS Shopping – 13º Andar, Sala 1305/1308, Águas Claras, Brasília – DF<br>
+    4004-2936 · contato@referenciacapital.com.br
+  </div>
+  <div class="footer-links">
+    <a href="#">Termos de Uso</a>
+    <a href="#">Privacidade</a>
+  </div>
+  <p class="footer-legal">Copyright © 2024. A Referência Capital está inscrita no CNPJ sob o nº 44.118.658/0001-78. A Referência Capital não é uma instituição financeira e não realiza operações de crédito diretamente. Atuamos como correspondente bancário conforme Resolução nº 3.954 do Banco Central do Brasil.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+<script src="https://unpkg.com/libphonenumber-js@1.10.60/bundle/libphonenumber-js.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const telefoneInput = document.querySelector('#telefone');
+    const form = document.getElementById('FORM');
+
+    if (!telefoneInput || !form || typeof window.intlTelInput !== 'function') {
+      console.error('intl-tel-input não carregou corretamente.');
+      return;
+    }
+
+    const iti = window.intlTelInput(telefoneInput, {
+      initialCountry: 'br',
+      preferredCountries: ['br', 'us', 'pt', 'ca', 'gb', 'jp', 'ae'],
+      separateDialCode: true,
+      nationalMode: true,
+      autoPlaceholder: 'aggressive',
+      formatOnDisplay: true
+    });
+
+    function formatarTelefoneInternacional() {
+      const paisSelecionado = iti.getSelectedCountryData();
+      const paisIso2 = paisSelecionado.iso2 ? paisSelecionado.iso2.toUpperCase() : 'BR';
+      const apenasNumeros = telefoneInput.value.replace(/\D/g, '');
+
+      if (!apenasNumeros) {
+        telefoneInput.value = '';
+        return;
+      }
+
+      if (window.libphonenumber && window.libphonenumber.AsYouType) {
+        const formatter = new window.libphonenumber.AsYouType(paisIso2);
+        telefoneInput.value = formatter.input(apenasNumeros);
+      } else {
+        telefoneInput.value = apenasNumeros;
+      }
+    }
+
+    telefoneInput.addEventListener('input', formatarTelefoneInternacional);
+
+    telefoneInput.addEventListener('countrychange', function() {
+      telefoneInput.value = '';
+      telefoneInput.focus();
+    });
+
+    form.addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      const webhookUrl = 'https://nitro-app.referenciacapital.tech/webhook/leadsLP';
+      const obrigadoUrl = 'https://referenciacapital.com.br/investimento-estrangeiros-obrigado/';
+
+      function getCookie(name) {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+        return '';
+      }
+
+      function getUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+
+        return {
+          utmSource: window.location.href,
+          utm_source: params.get('utm_source') || '',
+          utm_medium: params.get('utm_medium') || '',
+          utm_campaign: params.get('utm_campaign') || '',
+          utm_content: params.get('utm_content') || '',
+          utm_term: params.get('utm_term') || '',
+          utm_id: params.get('utm_id') || '',
+          fbclid: params.get('fbclid') || ''
+        };
+      }
+
+      const urlParams = getUrlParams();
+      const paisSelecionado = iti.getSelectedCountryData();
+      const paisIso2 = paisSelecionado.iso2 ? paisSelecionado.iso2.toUpperCase() : 'BR';
+
+      let telefoneCompleto = telefoneInput.value;
+
+      if (telefoneInput.value.trim() && window.libphonenumber) {
+        try {
+          const phoneNumber = window.libphonenumber.parsePhoneNumberFromString(
+                  telefoneInput.value,
+                  paisIso2
+          );
+
+          if (phoneNumber && phoneNumber.isValid()) {
+            telefoneCompleto = phoneNumber.number;
+          } else {
+            telefoneCompleto = '+' + paisSelecionado.dialCode + telefoneInput.value.replace(/\D/g, '');
+          }
+        } catch (error) {
+          telefoneCompleto = '+' + paisSelecionado.dialCode + telefoneInput.value.replace(/\D/g, '');
+        }
+      }
+
+      const payload = {
+        nome: form.elements['nome'] ? form.elements['nome'].value : '',
+        telefone: telefoneCompleto,
+        email: form.elements['email'] ? form.elements['email'].value : '',
+        capacidadeInvestimento: form.elements['capacidadeInvestimento'] ? form.elements['capacidadeInvestimento'].value : '',
+
+        produto: 'Consórcio Exterior',
+
+        ddi: paisSelecionado.dialCode ? '+' + paisSelecionado.dialCode : '',
+        pais: paisSelecionado.name || '',
+        paisIso2: paisSelecionado.iso2 || '',
+
+        utmSource: urlParams.utmSource,
+        utm_source: urlParams.utm_source,
+        utm_medium: urlParams.utm_medium,
+        utm_campaign: urlParams.utm_campaign,
+        utm_content: urlParams.utm_content,
+        utm_term: urlParams.utm_term,
+        utm_id: urlParams.utm_id,
+        fbclid: urlParams.fbclid,
+
+        _fbc: getCookie('_fbc'),
+        _fbp: getCookie('_fbp'),
+
+        trafficSource: urlParams.utm_source ? 'Paid' : 'Organic',
+        first_traffic_source: urlParams.utm_source ? 'Paid' : 'Organic',
+
+        pagina: window.location.href,
+        aceite: form.elements['aceite'] ? form.elements['aceite'].checked : false
+      };
+
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead');
+      }
+
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'api-key': 'n8n.uA5GXxCvJrsexY$et9PyrScGy-nitro'
+          },
+          body: JSON.stringify(payload)
+        });
+      } catch (error) {
+        console.error('Erro ao enviar lead para o webhook:', error);
+      }
+
+      window.location.href = obrigadoUrl;
+    });
+  });
+</script>
+</body>
+</html>
